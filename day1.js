@@ -1,33 +1,31 @@
 const fs = require('node:fs');
-fs.readFile('day1.txt', 'utf8', (err, data) => {
-  if (err) {
-    console.error(err);
-    return;
-  }
 
+const productOfThree = (entries) => parseInt(entries[0]) * parseInt(entries[1]) * parseInt(entries[2]);
 
-    occs = {}
-
-    const nums = data.split("\n");
-    for (var num of nums){
-        if (occs[num]){
-            occs[num]++;
-        } else {
-            occs[num] = 1;
-        }
+function readLines(filename) {
+    try {
+        const data = fs.readFileSync(filename, 'utf8');
+        const lines = data.split(/\r?\n/);
+        return lines;
+    } catch (err) {
+        return [];
     }
+}
 
-    console.log(occs);
+occs = {}
 
-    const occsSorted =  Object.entries(occs).sort((a, b) => b[1] - a[1]);
-    const occsSortedAsc =  Object.entries(occs).sort((a, b) => a[1] - b[1]);
+const lines = readLines('./day1.txt');
 
+for (var num of lines){
+    if (occs[num]){
+        occs[num]++;
+    } else {
+        occs[num] = 1;
+    }
+}
 
-    console.log(occsSorted);
+const occsSorted =  Object.entries(occs).sort((a, b) => b[1] - a[1]);
+const occsSortedAsc =  Object.entries(occs).sort((a, b) => a[1] - b[1]);
 
-    console.log(parseInt(occsSorted[0]) * parseInt(occsSorted[1]) * parseInt(occsSorted[2]));
-
-    console.log(parseInt(occsSortedAsc[0]) * parseInt(occsSortedAsc[1]) * parseInt(occsSortedAsc[2]));
-
-});
-
+console.log("PART ONE: ", parseInt(productOfThree(occsSorted)));
+console.log("PART TWO: ", parseInt(productOfThree(occsSortedAsc)));
